@@ -10,6 +10,12 @@ type Pub = {
 };
 
 const inProgress: Pub[] = [
+  {
+    authors: 'J. Haqq-Misra, R. Kopparapu, O. Eldadi, C. Blanco, A. Delacroix, M. Shermer, A. Loeb',
+    title: 'Sound tracks of government-released videos of unidentified anomalous phenomena reveal how the videos were recorded, copied, and processed',
+    venue: 'Submitted',
+    href: 'https://arxiv.org/abs/2612.13663',
+  },
 ];
 
 const groups: { year: string; pubs: Pub[] }[] = [
@@ -395,9 +401,11 @@ const byStatus = (pubs: Pub[]) => [...pubs].sort((a, b) => statusRank(a.venue) -
           <ul class="pub-list">
             {inProgress.map((p) => (
               <li class="pub">
-                <p class="pub-title">{p.title}</p>
+                <p class="pub-title">
+                  {p.href ? <a href={p.href} target="_blank" rel="noopener">{p.title}</a> : p.title}
+                </p>
                 <p class="pub-meta">
-                  <span class="authors">{p.authors}</span>
+                  <span class="authors" set:html={p.authors.replace(/(C\.\s?Blanco)/g, '<mark>$1</mark>')} />
                   <span class="sep">·</span>
                   <span class="venue">{p.venue}</span>
                 </p>
